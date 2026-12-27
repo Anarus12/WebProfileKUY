@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ahmad Naufal Tirus</title>
+<meta name="claude:search" content="Situs portofolio pribadi Ahmad Naufal Tirus, mahasiswa Manajemen Informatika yang membuat web dan aplikasi. Pengunjung melihat proyek, prestasi lomba dengan bukti sertifikat, sertifikasi, pengalaman, dan kontak. Tampilan biru langit dan navy dengan foto besar dan layar proyek yang mengorbit 3D di pembuka.">
+<meta name="description" content="Portofolio Ahmad Naufal Tirus: proyek web dan aplikasi, prestasi lomba, sertifikasi, dan pengalaman.">
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url(font.woff2) format("woff2");font-weight:200 800;font-display:swap}
+/* Warna dari foto Mawapres: jas navy, papan merah, piala emas, di atas biru langit */
+:root{color-scheme:light dark;--sky:light-dark(#93cbff,#14408a);--navy:#0b1d45;--red:#cf1f31;--gold:#ffc83d;
+--bg:light-dark(#fff,#0a1430);--ink:light-dark(#0b1d45,#eef4ff);--soft:light-dark(#46557a,#b3c2e2);--line:light-dark(#d3dcec,#2a3a66);--tile:light-dark(#e4f1ff,#132352)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+.w{width:min(1200px,100% - 40px);margin-inline:auto}
+section{padding-block:clamp(64px,9vw,112px)}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
+h2{font-size:clamp(32px,4.4vw,48px);line-height:1.08;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
+h3{font-size:21px;line-height:1.3;font-weight:700;letter-spacing:-.01em}
+h2+.lead{margin-top:14px;max-width:58ch;color:var(--soft)}
+img{display:block;max-width:100%}a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--sky)}
+header .w{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:20px}
+header a{text-decoration:none;font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+.brand{font-weight:800!important;font-size:20px;letter-spacing:-.02em}
+nav{display:flex;gap:28px;font-size:16px}
+nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+#menu{display:none;min-height:44px;padding:0 18px;border:2px solid currentColor;border-radius:8px;background:none;font-weight:700}
+@media(max-width:760px){#menu{display:block}nav{display:none;position:absolute;inset:100% 0 auto;background:var(--sky);flex-direction:column;gap:0;padding:4px 20px 20px;font-size:19px}nav.open{display:flex}nav a{min-height:50px}}
+</style>
+<header><div class="w">
+  <a class="brand" href="#atas">Naufal Tirus</a>
+  <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Navigasi utama">
+    <a href="#proyek">Proyek</a><a href="#prestasi">Prestasi</a><a href="#sertifikat">Sertifikat</a><a href="#pengalaman">Pengalaman</a><a href="#kontak">Kontak</a>
+  </nav>
+</div></header>
+
+<style>
+.hero{background:var(--sky);padding:0;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:32px;align-items:end;min-height:min(680px,calc(100vh - 68px))}
+.hero .say{align-self:center;padding-block:48px}
+h1{font-size:clamp(36px,5vw,62px);line-height:1.04;font-weight:800;letter-spacing:-.04em;text-wrap:balance}
+.say p{margin:22px 0 30px;font-size:18px;max-width:42ch}
+.act{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:8px;font-weight:700;text-decoration:none;border:2px solid var(--ink);background:none}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+/* Panggung 3D: layar proyek mengorbit, foto berdiri di tengah (z = 0) */
+.stage{position:relative;align-self:stretch;min-height:620px;perspective:1300px;perspective-origin:50% 38%;cursor:grab;touch-action:pan-y;user-select:none}
+.stage:active{cursor:grabbing}
+.world,.slab,.coin{position:absolute;left:50%;top:0;transform-style:preserve-3d}
+.world{top:0;width:0;height:100%}
+.me{position:absolute;bottom:-70px;left:0;height:103%;width:auto;max-width:none;transform:translateX(-50%);pointer-events:none}
+.path{position:absolute;left:0;border-radius:50%;border:3px solid light-dark(#ffffffb8,#7fb2ff80)}
+.path.in{border-width:1.5px}
+.slab{left:0;width:var(--w);height:var(--h);margin:calc(var(--h)/-2) 0 0 calc(var(--w)/-2)}
+.slab i{position:absolute;display:block;background:#0a1a40}
+.slab .f{inset:0;border-radius:var(--r);overflow:hidden;border:var(--b) solid #0b1d45;transform:translateZ(8px)}
+.slab .k{inset:0;border-radius:var(--r);transform:translateZ(-8px)}
+.slab .m{inset:0;border-radius:var(--r);background:#294a92}
+.slab img{width:100%;height:100%;object-fit:cover;object-position:0 0;pointer-events:none}
+.coin{left:0;width:112px;height:112px;margin:-56px 0 0 -56px}
+.coin i{position:absolute;inset:0;border-radius:50%;background:#c98a0c}
+.coin .f{display:grid;place-content:center;text-align:center;font-style:normal;font-weight:800;line-height:1.1;font-size:14px;color:#4a2d00;background:linear-gradient(135deg,#ffe28a,#ffc02e 45%,#e79a10 55%,#ffd566);box-shadow:inset 0 0 0 5px #ffe9a8,inset 0 0 0 7px #cf930f}
+.coin .f b{display:block;font-size:27px}
+#spin{position:absolute;right:0;top:20px;min-height:44px;padding:0 16px;border:2px solid currentColor;border-radius:8px;background:var(--sky);font-size:15px;font-weight:700;z-index:2}
+.facts{background:var(--navy);color:#fff}
+.facts ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding-block:30px}
+.facts b{display:block;font-size:30px;line-height:1.2;font-weight:800;letter-spacing:-.02em;color:var(--gold)}
+.facts li{font-size:15.5px;line-height:1.45}
+@media(max-width:1000px){.hero .w{min-height:0}.stage{min-height:520px}}
+@media(max-width:760px){.hero .w{grid-template-columns:minmax(0,1fr);gap:0;min-height:0}.hero .say{padding-block:28px 24px}.stage{min-height:0;height:470px}#spin{top:0}.facts ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}}
+</style>
+<main id="atas">
+<section class="hero"><div class="w">
+  <div class="say">
+    <h1>Saya membuat web dan aplikasi yang berangkat dari riset.</h1>
+    <p>Halo, saya Ahmad Naufal Tirus, mahasiswa D4 Manajemen Informatika Universitas Negeri Surabaya. Saya juga menulis karya ilmiah dan belajar keamanan siber.</p>
+    <div class="act"><a class="btn main" href="#proyek">Lihat proyek</a><a class="btn" href="#kontak">Hubungi saya</a></div>
+  </div>
+  <div class="stage" id="stage">
+    <div class="world" id="world">
+      <div class="path"></div><div class="path in"></div>
+      <img class="me" src="img/naufal-hero.webp" alt="Ahmad Naufal Tirus tersenyum dengan tangan bersedekap, mengenakan jas navy" draggable="false">
+    </div>
+    <button id="spin">Jeda</button>
+  </div>
+</div></section>
+<div class="facts"><ul class="w">
+  <li><b>3,88</b>IPK di D4 Manajemen Informatika</li>
+  <li><b>3 HKI</b>Eco-Trace, Runmetrick, dan AnarusFit</li>
+  <li><b>31 artikel</b>terbit di Yoursay.id, Suara.com</li>
+  <li><b>Juara 1</b>Mawapres Diploma Unesa 2026</li>
+</ul></div>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:48px 28px;margin-top:44px}
+.grid{row-gap:64px}
+.p{display:flex;flex-direction:column}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}
+.s12{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:44px;align-items:center}.s12 h3{font-size:30px}.s12 .shot{height:clamp(270px,33vw,430px)}
+.sub.first{margin-top:44px}.visit{display:flex;width:fit-content;margin:20px 0 6px}
+.nums{display:grid;gap:12px;margin:20px 0 10px}.nums li{display:flex;align-items:baseline;gap:12px;font-size:16px}.nums b{font-size:26px;font-weight:800;letter-spacing:-.02em;min-width:104px}
+/* Panggung kartu: tiap tampilan melayang di kedalaman (--z) berbeda */
+.shot{display:block;width:100%;padding:0;border:0;height:clamp(240px,29vw,370px);border-radius:16px;background:var(--c);margin-bottom:34px;transform-style:preserve-3d}
+.lay{position:absolute;left:var(--x);bottom:var(--y);height:var(--s);width:auto;max-width:none;transform:translateX(-50%) translateZ(var(--z));filter:drop-shadow(0 18px 14px #0008);transition:transform .3s ease-out}
+.lay.flat{border-radius:10px;border:5px solid #0b1d45}
+@media(hover:hover){.shot:hover .lay{transform:translateX(-50%) translateZ(calc(var(--z)*1.5 + 10px))}}
+.p p{margin-top:8px;color:var(--soft);font-size:16px;max-width:60ch}.p .meta{font-size:15px;font-weight:600}
+.win{color:var(--ink);font-weight:700}
+.go{padding:0;border:0;background:none;align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-weight:700;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:6px}
+.go:hover{text-decoration-thickness:4px}
+/* Kedalaman kartu: miring saat masuk layar, lalu mengikuti kursor */
+.p,.cert li{perspective:1000px}
+.shot,.cert button{position:relative;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,var(--r0,0deg)));transition:transform .25s ease-out,box-shadow .25s;box-shadow:0 2px 0 light-dark(#b9cde8,#050b1e),0 7px 0 light-dark(#cfdff3,#081027),0 24px 34px -14px light-dark(#0b1d4566,#000c)}
+.shot::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--g,0);transition:opacity .25s;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),#ffffff80,#fff0 55%)}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+.shot,.cert button{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 34%;transform-origin:50% 100%}
+@keyframes rise{from{rotate:x 32deg;scale:.9}to{rotate:x 0deg;scale:1}}}}
+h3.sub{font-size:28px;font-weight:800;letter-spacing:-.02em;margin-top:80px}
+h3.sub+.grid{margin-top:26px}
+@media(max-width:760px){.p{grid-column:auto}.s12{grid-template-columns:minmax(0,1fr);gap:0}.s12 .shot{height:72vw;max-height:380px}.grid{grid-template-columns:minmax(0,1fr);gap:40px}.shot{height:62vw;max-height:330px}.s7 .lay,[data-d=nesn] .lay{height:calc(var(--s)*.76);left:calc(50% + (var(--x) - 50%)*.84);bottom:calc(var(--y) + 9%)}}
+</style>
+<section id="proyek"><div class="w">
+  <h2>Proyek dan riset</h2>
+  <p class="lead">Buka tiap proyek untuk melihat peran, fitur, dan tampilannya.</p>
+  <h3 class="sub first">Proyek klien</h3>
+  <div class="grid">
+    <article class="p s12"><button class="shot" data-d="nesn" style="--c:#3f51d9;--r0:7deg" aria-label="Buka detail Novan E. Saputra &amp; Partners"><img src="img/p-nesn-2.webp" width="1374" height="868" alt="" loading="lazy" class="lay flat" style="--x:62%;--y:34%;--s:62%;--z:15px"><img src="img/p-nesn-1.webp" width="1374" height="868" alt="" loading="lazy" class="lay flat" style="--x:44%;--y:6%;--s:72%;--z:55px"><img src="img/p-nesn-4.webp" width="509" height="1016" alt="" loading="lazy" class="lay" style="--x:88%;--y:-6%;--s:88%;--z:95px"></button>
+      <div><h3>Novan E. Saputra &amp; Partners</h3><p>Situs profil kantor hukum yang sudah tayang, dengan dua bahasa dan tombol konsultasi langsung ke WhatsApp. </p>
+      <p class="meta">Situs profil perusahaan, proyek klien, 2026</p>
+      <a class="btn main visit" href="https://nesnpartners.com/" target="_blank" rel="noopener">Buka situsnya</a>
+      <button class="go" data-d="nesn">Lihat detail</button></div></article>
+  </div>
+  <h3 class="sub">Web, aplikasi, dan desain</h3>
+  <div class="grid">
+    <article class="p s7"><button class="shot" data-d="citarasa" style="--c:#f2a044;--r0:7deg" aria-label="Buka detail CitaRasa"><img src="img/citarasa.webp" width="1400" height="683" alt="" loading="lazy" class="lay flat" style="--x:37%;--y:14%;--s:66%;--z:20px"><img src="img/p-citarasa-2.webp" width="313" height="638" alt="" loading="lazy" class="lay" style="--x:74%;--y:5%;--s:88%;--z:45px"><img src="img/p-citarasa-3.webp" width="313" height="638" alt="" loading="lazy" class="lay" style="--x:89%;--y:-7%;--s:84%;--z:85px"></button>
+      <h3>CitaRasa</h3><p>Membantu anak muda menemukan kuliner Nusantara dan membuat UMKM Mojokerto lebih terlihat. </p>
+      <p class="meta">Landing page dan fitur MVP, 2024</p>
+      <button class="go" data-d="citarasa">Lihat detail</button></article>
+    <article class="p s5"><button class="shot" data-d="fintrack" style="--c:#5b7bff;--r0:-7deg" aria-label="Buka detail FinTrack"><img src="img/p-fintrack-2.webp" width="712" height="900" alt="" loading="lazy" class="lay" style="--x:29%;--y:2%;--s:92%;--z:30px"><img src="img/p-fintrack-1.webp" width="719" height="900" alt="" loading="lazy" class="lay" style="--x:68%;--y:-6%;--s:104%;--z:80px"></button>
+      <h3>FinTrack</h3><p>Mencatat, menganalisis, dan mengatur keuangan UMKM dan masyarakat, tanpa internet. <span class="win">Juara 3 nasional.</span></p>
+      <p class="meta">Aplikasi mobile, 2026</p>
+      <button class="go" data-d="fintrack">Lihat detail</button></article>
+    <article class="p s5"><button class="shot" data-d="runmetrick" style="--c:#4cc0f5;--r0:7deg" aria-label="Buka detail Runmetrick"><img src="img/p-runmetrick-2.webp" width="304" height="616" alt="" loading="lazy" class="lay" style="--x:32%;--y:6%;--s:84%;--z:30px"><img src="img/p-runmetrick-1.webp" width="304" height="616" alt="" loading="lazy" class="lay" style="--x:66%;--y:-6%;--s:100%;--z:80px"></button>
+      <h3>Runmetrick</h3><p>Menghitung VO₂Max dan target latihan lari dari Tes Balke 15 menit. <span class="win">HKI EC002026044739.</span></p>
+      <p class="meta">Aplikasi mobile, 2026</p>
+      <button class="go" data-d="runmetrick">Lihat detail</button></article>
+    <article class="p s7"><button class="shot" data-d="ecotrace" style="--c:#1c8f86;--r0:-7deg" aria-label="Buka detail Eco-Trace Web"><img src="img/p-ecotrace-2.webp" width="498" height="355" alt="" loading="lazy" class="lay" style="--x:73%;--y:30%;--s:62%;--z:20px"><img src="img/p-ecotrace-1.webp" width="509" height="301" alt="" loading="lazy" class="lay" style="--x:38%;--y:-4%;--s:80%;--z:80px"></button>
+      <h3>Eco-Trace Web</h3><p>Memantau jejak karbon pribadi dan mendorong kebiasaan ekonomi sirkular. <span class="win">HKI EC002026046794.</span></p>
+      <p class="meta">Aplikasi web, 2026</p>
+      <button class="go" data-d="ecotrace">Lihat detail</button></article>
+    <article class="p s7"><button class="shot" data-d="tokosepatu" style="--c:#35c39a;--r0:7deg" aria-label="Buka detail Toko Sepatu"><img src="img/p-tokosepatu-2.webp" width="506" height="321" alt="" loading="lazy" class="lay" style="--x:73%;--y:32%;--s:58%;--z:20px"><img src="img/p-tokosepatu-1.webp" width="500" height="353" alt="" loading="lazy" class="lay" style="--x:38%;--y:3%;--s:82%;--z:80px"></button>
+      <h3>Toko Sepatu</h3><p>Toko daring lengkap: keranjang, checkout, dan pembayaran lewat Midtrans. </p>
+      <p class="meta">Aplikasi web, 2026</p>
+      <button class="go" data-d="tokosepatu">Lihat detail</button></article>
+    <article class="p s5"><button class="shot" data-d="anarusfit" style="--c:#7fc983;--r0:-7deg" aria-label="Buka detail AnarusFit"><img src="img/p-anarusfit-1.webp" width="190" height="388" alt="" loading="lazy" class="lay" style="--x:22%;--y:8%;--s:78%;--z:20px"><img src="img/p-anarusfit-4.webp" width="190" height="388" alt="" loading="lazy" class="lay" style="--x:79%;--y:8%;--s:78%;--z:30px"><img src="img/p-anarusfit-3.webp" width="199" height="407" alt="" loading="lazy" class="lay" style="--x:50%;--y:-6%;--s:100%;--z:85px"></button>
+      <h3>AnarusFit</h3><p>Menghitung kebutuhan kalori harian dan membantu mengatur pola makan. <span class="win">HKI EC002026046425.</span></p>
+      <p class="meta">Aplikasi mobile, 2026</p>
+      <button class="go" data-d="anarusfit">Lihat detail</button></article>
+    <article class="p s6"><button class="shot" data-d="skinmatch" style="--c:#a9c4f7;--r0:7deg" aria-label="Buka detail SkinMatch AI"><img src="img/p-skinmatch-3.webp" width="324" height="672" alt="" loading="lazy" class="lay" style="--x:22%;--y:6%;--s:82%;--z:20px"><img src="img/p-skinmatch-4.webp" width="323" height="672" alt="" loading="lazy" class="lay" style="--x:80%;--y:6%;--s:82%;--z:30px"><img src="img/p-skinmatch-1.webp" width="574" height="718" alt="" loading="lazy" class="lay" style="--x:51%;--y:-6%;--s:106%;--z:85px"></button>
+      <h3>SkinMatch AI</h3><p>Rancangan aplikasi yang mencocokkan produk skincare dengan jenis kulit dan kandungannya. </p>
+      <p class="meta">Desain aplikasi mobile, 16 April sampai 3 Juni 2026</p>
+      <button class="go" data-d="skinmatch">Lihat detail</button></article>
+    <article class="p s6"><button class="shot" data-d="packiteasy" style="--c:#2f9f62;--r0:-7deg" aria-label="Buka detail Pack It Easy"><img src="img/p-packiteasy-1.webp" width="309" height="638" alt="" loading="lazy" class="lay" style="--x:22%;--y:6%;--s:82%;--z:20px"><img src="img/p-packiteasy-5.webp" width="401" height="831" alt="" loading="lazy" class="lay" style="--x:80%;--y:6%;--s:82%;--z:30px"><img src="img/p-packiteasy-2.webp" width="510" height="638" alt="" loading="lazy" class="lay" style="--x:51%;--y:-6%;--s:106%;--z:85px"></button>
+      <h3>Pack It Easy</h3><p>Rancangan aplikasi yang menghubungkan UMKM, bank sampah, dan produsen kemasan. <span class="win">Juara 1 INNOSTICS 2024.</span></p>
+      <p class="meta">Desain aplikasi mobile, 2024</p>
+      <button class="go" data-d="packiteasy">Lihat detail</button></article>
+  </div>
+  <h3 class="sub">Riset kecerdasan buatan</h3>
+  <div class="grid">
+    <article class="p s12"><button class="shot" data-d="sigma" style="--c:#8b6fe0;--r0:7deg" aria-label="Buka detail SIGMA AI"><img src="img/p-sigma-3.webp" width="365" height="766" alt="" loading="lazy" class="lay" style="--x:20%;--y:7%;--s:80%;--z:20px"><img src="img/p-sigma-2.webp" width="465" height="975" alt="" loading="lazy" class="lay" style="--x:80%;--y:7%;--s:80%;--z:30px"><img src="img/p-sigma-1.webp" width="465" height="975" alt="" loading="lazy" class="lay" style="--x:50%;--y:-6%;--s:102%;--z:85px"></button>
+      <div><h3>SIGMA AI</h3><p>Aplikasi Android yang memperkirakan skor lima dimensi kepribadian Big Five dari foto tulisan tangan berbahasa Inggris. </p>
+      <p class="meta">Riset AI dan aplikasi Android, 2026</p>
+      <ul class="nums"><li><b>5</b>dimensi kepribadian</li><li><b>327</b>citra dari 327 penulis</li><li><b>0,0757</b>MAE rata-rata pada data validasi</li></ul>
+      <button class="go" data-d="sigma">Lihat detail</button></div></article>
+  </div>
+  <h3 class="sub">Jaringan dan keamanan siber</h3>
+  <div class="grid">
+    <article class="p s7"><button class="shot" data-d="ctf" style="--c:#3a4568;--r0:7deg" aria-label="Buka detail Capture The Flag"><img src="img/p-ctf-1.webp" width="720" height="629" alt="" loading="lazy" class="lay flat" style="--x:40%;--y:-2%;--s:92%;--z:30px"><img src="img/p-ctf-2.webp" width="379" height="618" alt="" loading="lazy" class="lay flat" style="--x:82%;--y:6%;--s:78%;--z:85px"></button>
+      <h3>Capture The Flag</h3><p>Latihan mencari celah keamanan di lingkungan simulasi, dari SQL injection sampai forensik. </p>
+      <p class="meta">Simulasi keamanan, 2025 sampai sekarang</p>
+      <button class="go" data-d="ctf">Lihat detail</button></article>
+    <article class="p s5"><button class="shot" data-d="crimping" style="--c:#c98a6c;--r0:-7deg" aria-label="Buka detail Crimping Kabel UTP LAN"><img src="img/crimping.webp" width="720" height="720" alt="" loading="lazy" class="lay flat" style="--x:50%;--y:-2%;--s:96%;--z:45px"></button>
+      <h3>Crimping Kabel UTP LAN</h3><p>Memasang kabel LAN, mengatur IP, dan menangani gangguan jaringan. </p>
+      <p class="meta">Dokumentasi fisik, 2023</p>
+      <button class="go" data-d="crimping">Lihat detail</button></article>
+  </div>
+</div></section>
+
+<style>
+#prestasi{background:var(--navy);color:#fff}
+#prestasi .lead{color:#bccbea}
+.yr{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;padding-block:26px;border-top:1px solid #33477c}
+.yr:first-of-type{margin-top:40px}
+.yr>h3{font-size:34px;font-weight:800;color:var(--gold);line-height:1.2}
+.yr li{display:grid;grid-template-columns:190px minmax(0,1fr) auto;gap:4px 24px;align-items:center;padding-block:8px}
+.yr b{font-weight:700}.yr span{color:#d5dff3}
+.see{min-height:44px;padding:0 16px;border:1.5px solid #6f86bf;border-radius:8px;background:none;font-size:15px;font-weight:600;color:#fff}
+.see:hover{background:#fff;color:var(--navy);border-color:#fff}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:56px;perspective:1200px}
+.trio figure{margin:0;transition:transform .35s ease-out}.trio button{display:block;width:100%;padding:0;border:0;border-radius:14px;overflow:hidden;background:none;height:clamp(230px,29vw,370px);box-shadow:0 28px 36px -14px #000b}
+.trio img{width:100%;height:100%;object-fit:cover}.trio figcaption{margin-top:16px;font-weight:600;font-size:16px}
+@media(min-width:761px){.trio figure:nth-child(1){transform:translateZ(-60px) rotateY(14deg);transform-origin:100% 50%}.trio figure:nth-child(2){transform:translateZ(30px)}.trio figure:nth-child(3){transform:translateZ(-60px) rotateY(-14deg);transform-origin:0 50%}.trio figure:hover,.trio figure:focus-within{transform:translateZ(45px)}}
+@media(max-width:760px){.trio{grid-template-columns:minmax(0,1fr);gap:28px}.trio button{height:auto;aspect-ratio:4/3}.trio figure:nth-child(2){order:-1}.trio figure:nth-child(2) button{aspect-ratio:1}}
+.pics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:44px}
+.pics button{padding:0;border:0;background:none;border-radius:10px;overflow:hidden;aspect-ratio:3/4}
+@media(min-width:861px){.pics{perspective:1000px;gap:6px;padding-block:20px}.pics button{transform:rotateY(var(--a)) translateZ(var(--z));transition:transform .35s ease-out;box-shadow:0 26px 34px -14px #000b}
+.pics button:nth-child(1){--a:30deg;--z:0px}.pics button:nth-child(2){--a:18deg;--z:-45px}.pics button:nth-child(3){--a:0deg;--z:-60px}.pics button:nth-child(4){--a:-18deg;--z:-45px}.pics button:nth-child(5){--a:-30deg;--z:0px}
+.pics button:hover,.pics button:focus-visible{transform:translateZ(40px)}}
+.pics img{width:100%;height:100%;object-fit:cover}
+@media(max-width:860px){.yr{grid-template-columns:minmax(0,1fr);gap:8px}.yr li{grid-template-columns:minmax(0,1fr) auto}.yr li span{grid-column:1;grid-row:2}.yr li .see{grid-column:2;grid-row:1/3}
+.pics{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.pics button{flex:0 0 62%;max-width:260px;scroll-snap-align:start}}
+</style>
+<section id="prestasi"><div class="w">
+  <h2>Prestasi lomba</h2>
+  <p class="lead">Tekan “Lihat bukti” untuk membuka sertifikat atau foto penghargaannya.</p>
+  <div class="yr"><h3>2026</h3><ul>
+    <li><b>Juara 1</b><span>Mawapres Diploma, Universitas Negeri Surabaya</span><button class="see" data-i="foto-mawapres">Lihat bukti</button></li>
+    <li><b>Juara 1</b><span>Lomba Karya Tulis Ilmiah PRISMATIC, UKM Prisma Universitas Jember</span><button class="see" data-i="foto-prismatic-juara">Lihat bukti</button></li>
+    <li><b>Finalis wilayah</b><span>Pilmapres LLDIKTI Wilayah VII</span><button class="see" data-i="foto-pilmapres-panggung">Lihat bukti</button></li></ul></div>
+  <div class="yr"><h3>2025</h3><ul>
+    <li><b>Juara 1</b><span>Essay Competition, BEM Fakultas Teknik Universitas Muria Kudus</span><button class="see" data-i="sertif-kudus">Lihat bukti</button></li>
+    <li><b>Juara 1</b><span>Karya Tulis Ilmiah Nasional Inosains, tema ekonomi kreatif</span><button class="see" data-i="sertif-inosains">Lihat bukti</button></li>
+    <li><b>Juara 1</b><span>Pekan Esai Nasional Mahasiswa, UKM F Pena</span><button class="see" data-i="sertif-pena">Lihat bukti</button></li>
+    <li><b>Juara 3</b><span>Lomba Esai Mahasiswa Nasional Forum Idekita (LOFI)</span><button class="see" data-i="poster-lofi">Lihat bukti</button></li>
+    <li><b>Best Presentation</b><span>Lomba Esai Education Fair</span><button class="see" data-i="foto-education-fair">Lihat bukti</button></li></ul></div>
+  <div class="yr"><h3>2024</h3><ul>
+    <li><b>Juara 1</b><span>Business Model Canvas, INNOSTICS 1.0</span><button class="see" data-i="sertif-innostics">Lihat bukti</button></li>
+    <li><b>Finalis</b><span>3rd INTEGRATION, subtema Biosystem and AI</span><button class="see" data-i="sertif-integration">Lihat bukti</button></li>
+    <li><b>Finalis</b><span>Accelerating Youth Ideas Competition (ACTION)</span><button class="see" data-i="sertif-action">Lihat bukti</button></li></ul></div>
+  <div class="trio">
+    <figure><button data-i="foto-mimbar"><img src="img/foto-mimbar.webp" alt="Naufal berbicara di mimbar dengan selempang Mawapres" loading="lazy" style="object-position:55% 50%"></button><figcaption>Berbicara sebagai Mawapres di FIKK</figcaption></figure>
+    <figure><button data-i="foto-prismatic-juara"><img src="img/foto-prismatic-juara.webp" alt="Naufal memegang piala dan papan Juara 1 LKTI PRISMATIC 2026" loading="lazy"></button><figcaption>Juara 1 LKTI PRISMATIC 2026</figcaption></figure>
+    <figure><button data-i="foto-prismatic-panggung"><img src="img/foto-prismatic-panggung.webp" alt="Naufal memegang mikrofon di panggung PRISMATIC 2026" loading="lazy" style="object-position:70% 50%"></button><figcaption>Di panggung PRISMATIC 2026</figcaption></figure>
+  </div>
+  <div class="pics" role="group" aria-label="Foto kegiatan">
+    <button data-i="foto-education-fair"><img src="img/foto-education-fair.webp" alt="Menerima penghargaan Best Presentation di Education Fair 2025" loading="lazy"></button>
+    <button data-i="foto-pilmapres-panggung"><img src="img/foto-pilmapres-panggung.webp" alt="Di panggung seleksi Pilmapres LLDIKTI Wilayah VII" loading="lazy" style="object-position:50% 80%"></button>
+    <button data-i="foto-pilmapres-tim"><img src="img/foto-pilmapres-tim.webp" alt="Bersama dua rekan di Pilmapres LLDIKTI Wilayah VII 2026" loading="lazy"></button>
+    <button data-i="foto-acara"><img src="img/foto-acara.webp" alt="Bersama rekan di ruang acara" loading="lazy"></button>
+    <button data-i="foto-bersama"><img src="img/foto-bersama.webp" alt="Swafoto bersama rekan mahasiswa" loading="lazy"></button>
+  </div>
+</div></section>
+
+<style>
+.cert{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px;margin-top:44px}
+.cert button{display:block;width:100%;padding:18px;border:0;border-radius:14px;background:var(--tile);aspect-ratio:3/2;margin-bottom:16px}
+.cert button:hover{background:var(--sky)}
+.cert img{width:100%;height:100%;object-fit:contain}
+.cert h3{font-size:18px}.cert p{color:var(--soft);font-size:16px;margin-top:4px}
+@media(max-width:860px){.cert{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 20px}}
+@media(max-width:520px){.cert{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="sertifikat"><div class="w">
+  <h2>Sertifikasi dan pelatihan</h2>
+  <p class="lead">Tekan gambar untuk memperbesar.</p>
+  <ul class="cert">
+    <li><button data-i="sertif-capc"><img src="img/sertif-capc.webp" alt="Sertifikat CAPC Certiprof" loading="lazy"></button><h3>Cybersecurity Awareness (CAPC)</h3><p>Certiprof, 2025</p></li>
+    <li><button data-i="sertif-vinix"><img src="img/sertif-vinix.webp" alt="Sertifikat magang Vinix Seven Aurum" loading="lazy"></button><h3>Magang divisi Cybersecurity</h3><p>PT Vinix Seven Aurum, 2025</p></li>
+    <li><button data-i="sertif-alibaba"><img src="img/sertif-alibaba.webp" alt="Sertifikat Alibaba Cloud Certified Developer" loading="lazy"></button><h3>Alibaba Cloud Certified Developer</h3><p>Alibaba Cloud, 2024</p></li>
+    <li><button data-i="sertif-kemnaker"><img src="img/sertif-kemnaker.webp" alt="Sertifikat Talent Class Cloud Computing" loading="lazy"></button><h3>Cloud Computing, Intermediate Level</h3><p>Talent Class Kemnaker, 2024</p></li>
+    <li><button data-i="sertif-jaringan"><img src="img/sertif-jaringan.webp" alt="Sertifikat kompetensi instalasi jaringan" loading="lazy"></button><h3>Instalasi Jaringan Komputer Berbasis Kabel</h3><p>PT Radnet Digital Indonesia, 2023</p></li>
+    <li><button data-i="sertif-linux"><img src="img/sertif-linux.webp" alt="Sertifikat Linux System Administration" loading="lazy"></button><h3>Linux System Administration</h3><p>Btech Academy, 2023</p></li>
+  </ul>
+</div></section>
+
+<style>
+#pengalaman{background:var(--tile)}
+.two{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:64px;margin-top:36px}
+.job{padding-block:24px;border-top:1px solid light-dark(#b4cbe6,#33477c)}
+.job div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px}
+.job time{font-size:15.5px;font-weight:600;color:var(--soft)}
+.job .org{font-weight:600}.job p+p{margin-top:6px;color:var(--soft);font-size:16px}
+.skill img{width:100%;border-radius:14px;aspect-ratio:1;object-fit:cover;object-position:50% 62%;margin-bottom:26px}
+.ikon{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 12px;margin-top:14px;perspective:600px}
+.ikon li{text-align:center;font-size:13.5px;line-height:1.3;font-weight:600}
+.ikon i{display:grid;place-items:center;width:62px;height:62px;margin:0 auto 11px;border-radius:14px;background:#fff;box-shadow:0 5px 0 light-dark(#b4cbe6,#7f97c9),0 14px 16px -6px #0b1d4559;transform:rotateX(14deg);transition:transform .25s ease-out}
+.ikon li:hover i{transform:translateY(-5px) rotateX(0) rotateY(-16deg)}
+.skill .ikon img{width:34px;height:34px;margin:0;border-radius:0;aspect-ratio:auto;object-fit:contain}
+.skill h3{font-size:18px;margin-top:28px}.skill p{color:var(--soft);font-size:16px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr);gap:36px}.skill img{max-width:340px}}
+</style>
+<section id="pengalaman"><div class="w">
+  <h2>Pengalaman</h2>
+  <div class="two"><div>
+    <article class="job"><div><h3>Pendiri</h3><time>2026 sampai sekarang</time></div><p class="org">Russdev_ dan Rvelvet.studio</p><p>Studio independen yang mengerjakan web dan aplikasi mobile untuk klien.</p></article>
+    <article class="job"><div><h3>Anggota Divisi Cyber Security</h3><time>2025 sampai sekarang</time></div><p class="org">GDSC ITS</p><p>Simulasi CTF dengan fokus SQL injection, XSS, dan eksploitasi form login, serta dasar forensik dan bug bounty.</p></article>
+    <article class="job"><div><h3>Cyber Security Junior</h3><time>Feb sampai Mei 2025</time></div><p class="org">PT Vinix Seven Aurum</p><p>Pemindaian celah dengan Arachni dan OpenVAS, forensik digital dengan Foremost dan FTK Imager, serta penerapan SIEM Wazuh, VLAN, dan server HTTPS.</p></article>
+    <article class="job"><div><h3>Teknisi Support</h3><time>Okt 2022 sampai Mar 2023</time></div><p class="org">CV Grez Computer</p><p>Merakit PC sesuai kebutuhan klien, menangani masalah perangkat, memasang ulang sistem, dan mengatur jaringan LAN.</p></article>
+    <article class="job"><div><h3>Web Developer</h3><time>Masa SMK</time></div><p class="org">IT Club SMKN 1 Surabaya</p><p>Mengembangkan situs profil organisasi.</p></article>
+  </div>
+  <aside class="skill">
+    <img src="img/foto-profil.webp" alt="Potret Ahmad Naufal Tirus duduk di taman" loading="lazy">
+    <h3>Web</h3><ul class="ikon"><li><i><img src="img/ikon/html5.svg" alt="" width="34" height="34"></i>HTML</li><li><i><img src="img/ikon/css3.svg" alt="" width="34" height="34"></i>CSS</li><li><i><img src="img/ikon/javascript.svg" alt="" width="34" height="34"></i>JavaScript</li><li><i><img src="img/ikon/php.svg" alt="" width="34" height="34"></i>PHP</li><li><i><img src="img/ikon/laravel.svg" alt="" width="34" height="34"></i>Laravel</li><li><i><img src="img/ikon/mysql.svg" alt="" width="34" height="34"></i>MySQL</li><li><i><img src="img/ikon/git.svg" alt="" width="34" height="34"></i>Git</li></ul><h3>Aplikasi dan desain</h3><ul class="ikon"><li><i><img src="img/ikon/flutter.svg" alt="" width="34" height="34"></i>Flutter</li><li><i><img src="img/ikon/sqlite.svg" alt="" width="34" height="34"></i>SQLite</li><li><i><img src="img/ikon/figma.svg" alt="" width="34" height="34"></i>Figma</li></ul><h3>Keamanan dan jaringan</h3><ul class="ikon"><li><i><img src="img/ikon/kalilinux.svg" alt="" width="34" height="34"></i>Kali Linux</li><li><i><img src="img/ikon/debian.svg" alt="" width="34" height="34"></i>Debian</li><li><i><img src="img/ikon/shield-check.svg" alt="" width="34" height="34"></i>Wazuh</li><li><i><img src="img/ikon/radar.svg" alt="" width="34" height="34"></i>OpenVAS</li><li><i><img src="img/ikon/fingerprint.svg" alt="" width="34" height="34"></i>FTK Imager</li><li><i><img src="img/ikon/proxmox.svg" alt="" width="34" height="34"></i>Proxmox</li></ul><h3>Riset dan tulisan</h3><ul class="ikon"><li><i><img src="img/ikon/pen-line.svg" alt="" width="34" height="34"></i>Esai ilmiah</li><li><i><img src="img/ikon/file-text.svg" alt="" width="34" height="34"></i>Karya tulis</li><li><i><img src="img/ikon/layout-grid.svg" alt="" width="34" height="34"></i>Business Model Canvas</li></ul>
+  </aside></div>
+</div></section>
+</main>
+
+<style>
+footer{background:var(--red);color:#fff;padding-block:clamp(64px,9vw,104px) 32px}
+footer h2{max-width:18ch}
+footer p{margin-top:14px;max-width:52ch}
+.mail{display:inline-block;margin:30px 0 22px;font-size:clamp(25px,4.6vw,48px);line-height:1.2;font-weight:800;letter-spacing:-.03em;text-underline-offset:.16em;text-decoration-thickness:3px}
+footer .btn{border-color:#fff;color:#fff}footer .btn:hover{background:#fff;color:var(--red);border-color:#fff}
+footer :focus-visible{outline-color:#fff}
+footer small{display:block;margin-top:64px;font-size:15px}
+dialog{width:min(1000px,100% - 24px);max-width:none;max-height:94vh;padding:14px;border:0;border-radius:14px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#050c22d9}
+dialog img{max-height:calc(94vh - 90px);margin:12px auto 0;border-radius:6px}
+#box .btn{min-height:44px;display:flex;margin-left:auto}
+.det{padding:0;width:min(1080px,100% - 24px);overflow-y:auto;overscroll-behavior:contain}
+.det[open]{animation:open3d .4s cubic-bezier(.2,.8,.3,1)}
+@keyframes open3d{from{opacity:0;transform:perspective(1200px) rotateX(16deg) translateY(50px) scale(.94)}}
+.det .top{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:22px 28px}
+.det h2{font-size:clamp(26px,3.4vw,38px)}.det .top p{margin-top:4px;color:var(--soft)}
+.det .top .btn{min-height:44px;flex:none}
+.gal{display:flex;gap:26px;align-items:center;justify-content:safe center;overflow-x:auto;background:var(--c);padding:32px 28px}
+.gal img{height:clamp(230px,40vh,380px);width:auto;max-width:none;max-height:none;margin:0;flex:none;filter:drop-shadow(0 16px 12px #0006)}
+.gal img[width]{object-fit:contain}
+.cols{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:44px;padding:30px 28px 38px}
+.cols .act{margin-top:20px}.cols h3{margin:30px 0 14px}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 26px}.feat b{display:block}.feat li{font-size:16px;color:var(--soft);line-height:1.5}.feat b{color:var(--ink)}
+.bar li{display:grid;grid-template-columns:150px minmax(0,1fr) 60px;gap:12px;align-items:center;padding:5px 0;font-size:16px}.bar i{height:14px;border-radius:4px;background:var(--tile)}.bar u{display:block;height:100%;border-radius:4px;background:#7a5bd6}.bar b{text-align:right}.note{margin-top:10px;font-size:15px;color:var(--soft)}
+.flow{margin:0;padding-left:1.4em}.flow li{padding:3px 0}
+dl{margin:0;align-self:start;background:var(--tile);border-radius:14px;padding:8px 20px}dl div{padding:13px 0}dl div+div{border-top:1px solid light-dark(#b4cbe6,#33477c)}dt{font-weight:700;font-size:15px}dd{margin:0;font-size:16px;overflow-wrap:anywhere}
+@media(max-width:760px){.det .top,.gal,.cols{padding-inline:18px}.cols{grid-template-columns:minmax(0,1fr);gap:28px}.feat{grid-template-columns:minmax(0,1fr)}.gal img{height:250px}.gal{gap:18px}}
+</style>
+<footer id="kontak"><div class="w">
+  <h2>Punya proyek atau lowongan magang?</h2>
+  <p>Kirim email. Ceritakan singkat kebutuhan dan tenggatnya.</p>
+  <a class="mail" href="mailto:smeaskuy@gmail.com">smeaskuy@gmail.com</a>
+  <div class="act"><button class="btn" id="copy">Salin email</button>
+    <a class="btn" href="https://www.linkedin.com/in/ahmad-naufal-tirus" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/anarus12" target="_blank" rel="noopener">GitHub</a></div>
+  <small>© 2026 Ahmad Naufal Tirus</small>
+</div></footer>
+<dialog class="det" id="d-nesn" aria-labelledby="t-nesn">
+  <div class="top"><div><h2 id="t-nesn">Novan E. Saputra &amp; Partners</h2><p>Situs profil kantor hukum di Surabaya</p></div><button class="btn" data-close>Tutup</button></div>
+  <div class="gal" style="--c:#3f51d9" tabindex="0" role="group" aria-label="Gambar Novan E. Saputra &amp; Partners"><img src="img/p-nesn-1.webp" width="1374" height="868" alt="Tampilan Novan E. Saputra &amp; Partners 1" loading="lazy"><img src="img/p-nesn-4.webp" width="509" height="1016" alt="Tampilan Novan E. Saputra &amp; Partners 2" loading="lazy"><img src="img/p-nesn-2.webp" width="1374" height="868" alt="Tampilan Novan E. Saputra &amp; Partners 3" loading="lazy"><img src="img/p-nesn-3.webp" width="1374" height="868" alt="Tampilan Novan E. Saputra &amp; Partners 4" loading="lazy"></div>
+  <div class="cols"><div><p>Situs ini memperkenalkan kantor hukum Novan E. Saputra &amp; Partners kepada calon klien, baik perorangan maupun perusahaan. Pengunjung bisa mengenal layanan, bidang keahlian, dan tim advokat, lalu menghubungi kantor dari halaman yang sama.</p><div class="act"><a class="btn main" href="https://nesnpartners.com/" target="_blank" rel="noopener">Buka nesnpartners.com</a></div><h3>Fitur utama</h3><ul class="feat"><li><b>Dua bahasa</b>Pilihan bahasa Indonesia dan Inggris.</li><li><b>Layanan dan bidang keahlian</b>Penjelasan layanan dan 16 bidang hukum.</li><li><b>Profil tim advokat</b>Foto, nama, dan jabatan setiap advokat.</li><li><b>Pengalaman perkara</b>Daftar perkara dengan filter status.</li><li><b>Struktur biaya</b>Skema biaya litigasi dan in house lawyer.</li><li><b>Kontak langsung</b>WhatsApp, telepon, email, dan peta lokasi.</li></ul></div><dl><div><dt>Peran</dt><dd>Web Developer lewat Russdev_</dd></div><div><dt>Jenis</dt><dd>Situs profil perusahaan, proyek klien</dd></div><div><dt>Waktu</dt><dd>2026</dd></div><div><dt>Alat</dt><dd>HTML, CSS, JavaScript</dd></div></dl></div>
+</dialog>
+<dialog class="det" id="d-citarasa" aria-labelledby="t-citarasa">
+  <div class="top"><div><h2 id="t-citarasa">CitaRasa</h2><p>Platform eksplorasi kuliner lokal berbasis NLP dan gamifikasi</p></div><button class="btn" data-close>Tutup</button></div>
+  <div class="gal" style="--c:#f2a044" tabindex="0" role="group" aria-label="Gambar CitaRasa"><img src="img/citarasa.webp" width="1400" height="683" alt="Tampilan CitaRasa 1" loading="lazy"><img src="img/p-citarasa-3.webp" width="313" height="638" alt="Tampilan CitaRasa 2" loading="lazy"><img src="img/p-citarasa-2.webp" width="313" height="638" alt="Tampilan CitaRasa 3" loading="lazy"><img src="img/p-citarasa-1.webp" width="274" height="558" alt="Tampilan CitaRasa 4" loading="lazy"><img src="img/p-citarasa-4.webp" width="383" height="239" alt="Tampilan CitaRasa 5" loading="lazy"></div>
+  <div class="cols"><div><p>CitaRasa dirancang untuk meningkatkan minat generasi muda terhadap kuliner Nusantara sekaligus memperkuat UMKM kuliner lokal. Caranya lewat rekomendasi berbasis lokasi, edukasi sejarah kuliner yang interaktif, dan sistem hadiah.</p><div class="act"><a class="btn main" href="https://tirussmeass.github.io/Cita-Rasa/" target="_blank" rel="noopener">Buka CitaRasa</a></div><h3>Fitur utama</h3><ul class="feat"><li><b>Rekomendasi berbasis NLP</b>Menyarankan kuliner lewat pemrosesan bahasa alami (MVP).</li><li><b>Gamifikasi interaktif</b>Tantangan, poin, dan badge (MVP).</li><li><b>Eksplorasi UMKM lokal</b>Peta digital kuliner khas Mojokerto.</li><li><b>Ulasan dan rating</b>Pengunjung menilai tempat makan.</li><li><b>Dashboard UMKM</b>Panel khusus untuk pelaku usaha.</li></ul></div><dl><div><dt>Peran</dt><dd>Frontend Developer dan UI/UX Designer</dd></div><div><dt>Jenis</dt><dd>Landing page dan fitur MVP</dd></div><div><dt>Waktu</dt><dd>2024</dd></div><div><dt>Alat</dt><dd>HTML, CSS, JavaScript, Python, Figma</dd></div></dl></div>
+</dialog>
+<dialog class="det" id="d-fintrack" aria-labelledby="t-fintrack">
+  <div class="top"><div><h2 id="t-fintrack">FinTrack</h2><p>Pencatatan keuangan cerdas dengan analisis otomatis</p></div><button class="btn" data-close>Tutup</button></div>
+  <div class="gal" style="--c:#5b7bff" tabindex="0" role="group" aria-label="Gambar FinTrack"><img src="img/p-fintrack-1.webp" width="719" height="900" alt="Tampilan FinTrack 1" loading="lazy"><img src="img/p-fintrack-2.webp" width="712" height="900" alt="Tampilan FinTrack 2" loading="lazy"><img src="img/p-fintrack-3.webp" width="719" height="900" alt="Tampilan FinTrack 3" loading="lazy"><img src="img/p-fintrack-4.webp" width="719" height="900" alt="Tampilan FinTrack 4" loading="lazy"></div>
+  <div class="cols"><div><p>FinTrack membantu masyarakat dan UMKM mencatat, menganalisis, dan mengelola keuangan secara sederhana, modern, dan offline.</p><div class="act"><a class="btn main" href="https://bit.ly/videodemofintrack" target="_blank" rel="noopener">Tonton video demo</a><a class="btn" href="https://drive.google.com/file/d/1iNtJo1xuUJrkiG6EphxuVMk2dAvRqPKL/view?usp=drive_link" target="_blank" rel="noopener">Lihat berkas</a></div><h3>Fitur utama</h3><ul class="feat"><li><b>Kategori otomatis</b>Transaksi dikelompokkan sendiri.</li><li><b>Pencatatan cepat</b>Input transaksi yang ringkas.</li><li><b>Dashboard analisis</b>Grafik dan laporan otomatis.</li><li><b>Skor kesehatan finansial</b>Menilai kondisi keuangan.</li><li><b>Rekomendasi</b>Insight otomatis dari data transaksi.</li><li><b>Perencana anggaran</b>Memantau budget.</li></ul><h3>Arsitektur sistem</h3><ol class="flow"><li>Pengguna</li><li>Aplikasi Flutter</li><li>Database</li><li>Mesin analisis keuangan</li><li>Pembuat laporan</li></ol></div><dl><div><dt>Peran</dt><dd>Frontend Mobile Developer dan UI/UX Designer</dd></div><div><dt>Jenis</dt><dd>Aplikasi mobile</dd></div><div><dt>Waktu</dt><dd>2026</dd></div><div><dt>Alat</dt><dd>Flutter, SQLite, Figma</dd></div><div><dt>Prestasi</dt><dd>Juara 3 nasional</dd></div></dl></div>
+</dialog>
+<dialog class="det" id="d-runmetrick" aria-labelledby="t-runmetrick">
+  <div class="top"><div><h2 id="t-runmetrick">Runmetrick</h2><p>Kalkulator VO₂Max dan target latihan lari berbasis Tes Balke 15 menit</p></div><button class="btn" data-close>Tutup</button></div>
+  <div class="gal" style="--c:#4cc0f5" tabindex="0" role="group" aria-label="Gambar Runmetrick"><img src="img/p-runmetrick-1.webp" width="304" height="616" alt="Tampilan Runmetrick 1" loading="lazy"><img src="img/p-runmetrick-2.webp" width="304" height="616" alt="Tampilan Runmetrick 2" loading="lazy"></div>
+  <div class="cols"><div><p>Runmetrick membantu atlet dan masyarakat umum menghitung VO₂Max serta menentukan target latihan lari secara lebih terukur. Metode Tes Balke 15 menit digabungkan dengan sistem komputasi untuk menganalisis performa.</p><h3>Fitur utama</h3><ul class="feat"><li><b>Kalkulator VO₂Max</b>Dihitung dari Tes Balke 15 menit.</li><li><b>Target latihan</b>Rekomendasi sesuai tingkat kebugaran.</li><li><b>Pemantauan atlet</b>Melihat perkembangan latihan.</li><li><b>Riwayat latihan</b>Catatan latihan setiap atlet.</li><li><b>Kolaborasi keolahragaan</b>Dikembangkan bersama Prodi Keolahragaan Vokasi Unesa.</li></ul><h3>Arsitektur sistem</h3><ol class="flow"><li>Atlet atau pelatih</li><li>Aplikasi Flutter</li><li>SQLite</li><li>Mesin hitung VO₂Max</li><li>Analisis perkembangan</li></ol></div><dl><div><dt>Peran</dt><dd>Frontend Mobile Developer dan UI/UX Designer</dd></div><div><dt>Jenis</dt><dd>Aplikasi mobile</dd></div><div><dt>Waktu</dt><dd>2026</dd></div><div><dt>Alat</dt><dd>Flutter, SQLite, Figma</dd></div><div><dt>Hak cipta</dt><dd>HKI EC002026044739</dd></div></dl></div>
+</dialog>
+<dialog class="det" id="d-ecotrace" aria-labelledby="t-ecotrace">
+  <div class="top"><div><h2 id="t-ecotrace">Eco-Trace Web</h2><p>Pemantauan emisi dan ekonomi sirkular menuju net zero</p></div><button class="btn" data-close>Tutup</button></div>
+  <div class="gal" style="--c:#1c8f86" tabindex="0" role="group" aria-label="Gambar Eco-Trace Web"><img src="img/p-ecotrace-1.webp" width="509" height="301" alt="Tampilan Eco-Trace Web 1" loading="lazy"><img src="img/p-ecotrace-2.webp" width="498" height="355" alt="Tampilan Eco-Trace Web 2" loading="lazy"><img src="img/p-ecotrace-3.webp" width="505" height="328" alt="Tampilan Eco-Trace Web 3" loading="lazy"></div>
+  <div class="cols"><div><p>Eco-Trace Web memantau jejak karbon individu dan mendorong penerapan ekonomi sirkular melalui perubahan perilaku sehari-hari, untuk mendukung aksi pemuda menuju net zero emission.</p><h3>Fitur utama</h3><ul class="feat"><li><b>Pemantauan emisi karbon</b>Pencatatan dan visualisasi emisi secara real-time.</li><li><b>Dashboard ekonomi sirkular</b>Visualisasi siklus ekonomi sirkular.</li><li><b>Laporan berkelanjutan</b>Laporan emisi dan rekomendasi.</li><li><b>Pelacakan net zero</b>Kemajuan menuju net zero emission.</li><li><b>Visualisasi data</b>Grafik interaktif.</li><li><b>Autentikasi</b>Pendaftaran dan login pengguna.</li></ul><h3>Arsitektur sistem</h3><ol class="flow"><li>Pengguna</li><li>Laravel</li><li>MySQL</li><li>Visualisasi Chart.js</li><li>Laporan</li></ol></div><dl><div><dt>Peran</dt><dd>Fullstack Developer</dd></div><div><dt>Jenis</dt><dd>Aplikasi web</dd></div><div><dt>Waktu</dt><dd>2026</dd></div><div><dt>Alat</dt><dd>Laravel, PHP, MySQL, Chart.js, Figma, VS Code</dd></div><div><dt>Hak cipta</dt><dd>HKI EC002026046794</dd></div></dl></div>
+</dialog>
+<dialog class="det" id="d-tokosepatu" aria-labelledby="t-tokosepatu">
+  <div class="top"><div><h2 id="t-tokosepatu">Toko Sepatu</h2><p>E-commerce sepatu dengan pembayaran digital</p></div><button class="btn" data-close>Tutup</button></div>
+  <div class="gal" style="--c:#35c39a" tabindex="0" role="group" aria-label="Gambar Toko Sepatu"><img src="img/p-tokosepatu-1.webp" width="500" height="353" alt="Tampilan Toko Sepatu 1" loading="lazy"><img src="img/p-tokosepatu-2.webp" width="506" height="321" alt="Tampilan Toko Sepatu 2" loading="lazy"><img src="img/p-tokosepatu-3.webp" width="508" height="308" alt="Tampilan Toko Sepatu 3" loading="lazy"></div>
+  <div class="cols"><div><p>Toko Sepatu adalah platform e-commerce berbasis web untuk sepatu dari berbagai merek, dilengkapi keranjang belanja dan pembayaran digital yang aman.</p><h3>Fitur utama</h3><ul class="feat"><li><b>Manajemen produk</b>Daftar produk dengan gambar, nama, dan harga.</li><li><b>Keranjang belanja</b>Menambah produk dengan jumlah tertentu.</li><li><b>Checkout dan pembayaran</b>Data pelanggan: nama, email, HP, dan alamat.</li><li><b>Dashboard admin</b>Total produk, pesanan, dan pengguna.</li><li><b>Autentikasi</b>Halaman login khusus admin.</li><li><b>Produk terbaru</b>Delapan produk terbaru di halaman depan.</li></ul><h3>Arsitektur sistem</h3><ol class="flow"><li>Pengguna</li><li>PHP</li><li>MySQL</li><li>Midtrans</li><li>Visualisasi dan laporan</li></ol></div><dl><div><dt>Peran</dt><dd>Fullstack Developer</dd></div><div><dt>Jenis</dt><dd>Aplikasi web</dd></div><div><dt>Waktu</dt><dd>2026</dd></div><div><dt>Alat</dt><dd>PHP, MySQL, Midtrans, Figma, VS Code</dd></div></dl></div>
+</dialog>
+<dialog class="det" id="d-anarusfit" aria-labelledby="t-anarusfit">
+  <div class="top"><div><h2 id="t-anarusfit">AnarusFit</h2><p>Kalkulator kalori dan manajemen pola makan berbasis data personal</p></div><button class="btn" data-close>Tutup</button></div>
+  <div class="gal" style="--c:#7fc983" tabindex="0" role="group" aria-label="Gambar AnarusFit"><img src="img/p-anarusfit-3.webp" width="199" height="407" alt="Tampilan AnarusFit 1" loading="lazy"><img src="img/p-anarusfit-1.webp" width="190" height="388" alt="Tampilan AnarusFit 2" loading="lazy"><img src="img/p-anarusfit-2.webp" width="190" height="389" alt="Tampilan AnarusFit 3" loading="lazy"><img src="img/p-anarusfit-4.webp" width="190" height="388" alt="Tampilan AnarusFit 4" loading="lazy"><img src="img/p-anarusfit-5.webp" width="193" height="395" alt="Tampilan AnarusFit 5" loading="lazy"></div>
+  <div class="cols"><div><p>AnarusFit membantu pengguna menghitung kebutuhan kalori harian dan mengatur pola makan berdasarkan data personal, sehingga rekomendasinya sesuai dengan karakteristik setiap orang.</p><h3>Fitur utama</h3><ul class="feat"><li><b>Kalkulator kalori</b>Berdasarkan usia, berat, tinggi, dan aktivitas.</li><li><b>Manajemen pola makan</b>Pencatatan makan harian.</li><li><b>Rekomendasi nutrisi</b>Saran makanan sesuai kebutuhan kalori dan nutrisi.</li><li><b>Pemantauan progres</b>Berat badan dan asupan kalori.</li><li><b>Data personal</b>Semua fitur memakai data pengguna yang terintegrasi.</li></ul><h3>Arsitektur sistem</h3><ol class="flow"><li>Pengguna</li><li>Aplikasi Flutter</li><li>SQLite</li><li>Mesin hitung nutrisi</li><li>Analisis perkembangan</li></ol></div><dl><div><dt>Peran</dt><dd>Frontend Mobile Developer dan UI/UX Designer</dd></div><div><dt>Jenis</dt><dd>Aplikasi mobile</dd></div><div><dt>Waktu</dt><dd>2026</dd></div><div><dt>Alat</dt><dd>Flutter, SQLite, Figma</dd></div><div><dt>Hak cipta</dt><dd>HKI EC002026046425</dd></div></dl></div>
+</dialog>
+<dialog class="det" id="d-skinmatch" aria-labelledby="t-skinmatch">
+  <div class="top"><div><h2 id="t-skinmatch">SkinMatch AI</h2><p>Rekomendasi skincare yang sesuai jenis kulit</p></div><button class="btn" data-close>Tutup</button></div>
+  <div class="gal" style="--c:#a9c4f7" tabindex="0" role="group" aria-label="Gambar SkinMatch AI"><img src="img/p-skinmatch-1.webp" width="574" height="718" alt="Tampilan SkinMatch AI 1" loading="lazy"><img src="img/p-skinmatch-5.webp" width="153" height="359" alt="Tampilan SkinMatch AI 2" loading="lazy"><img src="img/p-skinmatch-2.webp" width="323" height="672" alt="Tampilan SkinMatch AI 3" loading="lazy"><img src="img/p-skinmatch-3.webp" width="324" height="672" alt="Tampilan SkinMatch AI 4" loading="lazy"><img src="img/p-skinmatch-4.webp" width="323" height="672" alt="Tampilan SkinMatch AI 5" loading="lazy"></div>
+  <div class="cols"><div><p>SkinMatch AI membantu pengguna memilih produk yang cocok dengan jenis kulit dan kebutuhan kandungannya. Rekomendasi personal mengurangi risiko iritasi dan belanja yang tidak perlu.</p><h3>Fitur utama</h3><ul class="feat"><li><b>Analisis jenis kulit</b>Kuis singkat untuk mengenali jenis kulit.</li><li><b>Skor kecocokan kandungan</b>Menghitung tingkat kecocokan produk.</li><li><b>Pemindai barcode</b>Memindai produk langsung di toko.</li><li><b>Perbandingan produk</b>Membandingkan dua produk skincare.</li></ul><h3>Proses desain</h3><ol class="flow"><li>Riset pengguna</li><li>Persona</li><li>Alur pengguna</li><li>Wireframe</li><li>Desain hi-fi</li><li>Prototipe</li><li>Uji kegunaan</li></ol></div><dl><div><dt>Peran</dt><dd>UI/UX Designer dan UX Research</dd></div><div><dt>Jenis</dt><dd>Desain aplikasi mobile</dd></div><div><dt>Waktu</dt><dd>16 April sampai 3 Juni 2026</dd></div><div><dt>Alat</dt><dd>Figma</dd></div></dl></div>
+</dialog>
+<dialog class="det" id="d-packiteasy" aria-labelledby="t-packiteasy">
+  <div class="top"><div><h2 id="t-packiteasy">Pack It Easy</h2><p>Solusi kemasan ramah lingkungan untuk UMKM</p></div><button class="btn" data-close>Tutup</button></div>
+  <div class="gal" style="--c:#2f9f62" tabindex="0" role="group" aria-label="Gambar Pack It Easy"><img src="img/p-packiteasy-2.webp" width="510" height="638" alt="Tampilan Pack It Easy 1" loading="lazy"><img src="img/p-packiteasy-1.webp" width="309" height="638" alt="Tampilan Pack It Easy 2" loading="lazy"><img src="img/p-packiteasy-3.webp" width="401" height="831" alt="Tampilan Pack It Easy 3" loading="lazy"><img src="img/p-packiteasy-5.webp" width="401" height="831" alt="Tampilan Pack It Easy 4" loading="lazy"></div>
+  <div class="cols"><div><p>Pack It Easy menghubungkan UMKM, bank sampah, dan produsen kemasan ramah lingkungan. Tujuannya mempermudah pengelolaan limbah dan pengadaan kemasan berkelanjutan, serta mendukung ekonomi sirkular.</p><h3>Fitur utama</h3><ul class="feat"><li><b>Onboarding</b>Pengenalan fitur utama.</li><li><b>Dashboard UMKM</b>Mengelola pesanan kemasan dan sampah.</li><li><b>Marketplace kemasan</b>Mencari dan memesan kemasan biodegradable.</li><li><b>Manajemen sampah</b>Mencatat dan melacak sampah organik.</li><li><b>Edukasi lingkungan</b>Konten interaktif gaya hidup ramah lingkungan.</li></ul><h3>Proses desain</h3><ol class="flow"><li>Riset masalah sampah organik dan kebutuhan UMKM</li><li>Persona: UMKM, bank sampah, masyarakat</li><li>Alur pendaftaran, pemesanan, dan pengelolaan</li><li>Wireframe</li><li>Desain UI</li><li>Prototipe di Figma</li></ol></div><dl><div><dt>Peran</dt><dd>UI/UX Designer</dd></div><div><dt>Jenis</dt><dd>Desain aplikasi mobile</dd></div><div><dt>Waktu</dt><dd>2024</dd></div><div><dt>Alat</dt><dd>Figma, Miro</dd></div><div><dt>Prestasi</dt><dd>Juara 1 INNOSTICS 2024</dd></div></dl></div>
+</dialog>
+<dialog class="det" id="d-sigma" aria-labelledby="t-sigma">
+  <div class="top"><div><h2 id="t-sigma">SIGMA AI</h2><p>Prediksi skor Big Five dari citra tulisan tangan</p></div><button class="btn" data-close>Tutup</button></div>
+  <div class="gal" style="--c:#8b6fe0" tabindex="0" role="group" aria-label="Gambar SIGMA AI"><img src="img/p-sigma-1.webp" width="465" height="975" alt="Tampilan SIGMA AI 1" loading="lazy"><img src="img/p-sigma-2.webp" width="465" height="975" alt="Tampilan SIGMA AI 2" loading="lazy"><img src="img/p-sigma-3.webp" width="365" height="766" alt="Tampilan SIGMA AI 3" loading="lazy"><img src="img/p-sigma-4.webp" width="365" height="765" alt="Tampilan SIGMA AI 4" loading="lazy"><img src="img/p-sigma-5.webp" width="949" height="626" alt="Tampilan SIGMA AI 5" loading="lazy"></div>
+  <div class="cols"><div><p>SIGMA AI (Smart Identity Gauge Metrics Assistant) menerima foto tulisan tangan dari kamera atau galeri, lalu memperkirakan skor Openness, Conscientiousness, Extraversion, Agreeableness, dan Neuroticism. Vision Transformer (ViT) pra-latih mengambil fitur visual dari gambar, kemudian LSTM mengolahnya menjadi lima skor. Hasilnya adalah estimasi riset, bukan diagnosis psikologis.</p><h3>Fitur utama</h3><ul class="feat"><li><b>Registrasi dan login</b>Setiap pengguna memiliki akun.</li><li><b>Pindai tulisan tangan</b>Lewat kamera atau pilih dari galeri.</li><li><b>Skor lima dimensi</b>Persentase tiap dimensi dan dimensi yang dominan.</li><li><b>Laporan PDF</b>Hasil analisis bisa diunduh.</li><li><b>Riwayat analisis</b>Hasil sebelumnya bisa dibuka kembali.</li></ul><h3>Korelasi prediksi dengan skor asli</h3><ul class="bar"><li><span>Openness</span><i><u style="width:62.3%"></u></i><b>0,6227</b></li><li><span>Neuroticism</span><i><u style="width:55.5%"></u></i><b>0,5548</b></li><li><span>Agreeableness</span><i><u style="width:53.5%"></u></i><b>0,5349</b></li><li><span>Conscientiousness</span><i><u style="width:51.1%"></u></i><b>0,5109</b></li><li><span>Extraversion</span><i><u style="width:49.8%"></u></i><b>0,4977</b></li></ul><p class="note">Koefisien korelasi Pearson pada 33 citra validasi; makin dekat ke 1, makin selaras. Rata-rata 0,5442 dengan galat absolut rata-rata (MAE) 0,0757 pada skala skor 0 sampai 1. Data: HiEnWrite subset bahasa Inggris, 327 citra dari 327 penulis.</p><h3>Alur kerja</h3><ol class="flow"><li>Pengguna memasukkan foto tulisan tangan</li><li>Format berkas diperiksa</li><li>Gambar diubah ke 224 × 224 piksel</li><li>ViT mengambil fitur visual</li><li>LSTM menghasilkan lima skor</li><li>Skor dan dimensi dominan ditampilkan</li><li>Hasil disimpan ke riwayat dan bisa dijadikan PDF</li></ol></div><dl><div><dt>Peran</dt><dd>Pengembang, bersama Salamun Rohman Nudin, S.Kom., M.Kom.</dd></div><div><dt>Jenis</dt><dd>Riset AI dan aplikasi Android</dd></div><div><dt>Waktu</dt><dd>2026</dd></div><div><dt>Alat</dt><dd>Vision Transformer, LSTM, TensorFlow, Keras, Dart</dd></div></dl></div>
+</dialog>
+<dialog class="det" id="d-ctf" aria-labelledby="t-ctf">
+  <div class="top"><div><h2 id="t-ctf">Capture The Flag</h2><p>Simulasi keamanan siber</p></div><button class="btn" data-close>Tutup</button></div>
+  <div class="gal" style="--c:#3a4568" tabindex="0" role="group" aria-label="Gambar Capture The Flag"><img src="img/p-ctf-1.webp" width="720" height="629" alt="Tampilan Capture The Flag 1" loading="lazy"><img src="img/p-ctf-2.webp" width="379" height="618" alt="Tampilan Capture The Flag 2" loading="lazy"><img src="img/p-ctf-3.webp" width="480" height="254" alt="Tampilan Capture The Flag 3" loading="lazy"></div>
+  <div class="cols"><div><p>Latihan rutin di lingkungan simulasi CTF untuk memahami cara celah keamanan bekerja dan cara menemukannya.</p><h3>Kemampuan yang dilatih</h3><ul class="feat"><li><b>SQL injection</b>Eksploitasi celah untuk mendapatkan flag.</li><li><b>Cross-site scripting (XSS)</b>Eksploitasi celah XSS.</li><li><b>Eksploitasi form login</b>Teknik bypass login.</li><li><b>Keamanan web</b>Mempelajari celah pada aplikasi web.</li><li><b>Forensik digital</b>Pengenalan alat forensik dan bug bounty.</li></ul></div><dl><div><dt>Peran</dt><dd>Cyber Security Enthusiast</dd></div><div><dt>Jenis</dt><dd>Simulasi keamanan</dd></div><div><dt>Waktu</dt><dd>2025 sampai sekarang</dd></div><div><dt>Alat</dt><dd>Kali Linux, SQLMap, Burp Suite, Nmap, Wireshark, Metasploit</dd></div></dl></div>
+</dialog>
+<dialog class="det" id="d-crimping" aria-labelledby="t-crimping">
+  <div class="top"><div><h2 id="t-crimping">Crimping Kabel UTP LAN</h2><p>Instalasi jaringan dan crimping kabel straight dan crossover</p></div><button class="btn" data-close>Tutup</button></div>
+  <div class="gal" style="--c:#c98a6c" tabindex="0" role="group" aria-label="Gambar Crimping Kabel UTP LAN"><img src="img/crimping.webp" width="720" height="720" alt="Tampilan Crimping Kabel UTP LAN 1" loading="lazy"><img src="img/routing.webp" width="1086" height="492" alt="Tampilan Crimping Kabel UTP LAN 2" loading="lazy"></div>
+  <div class="cols"><div><p>Dokumentasi pemasangan jaringan LAN, dari menyiapkan kabel sampai jaringan laboratorium siap dipakai.</p><div class="act"><a class="btn main" href="https://youtu.be/6NAqAhLnwpk?si=Ml8IG22Rsjct5ClD" target="_blank" rel="noopener">Tonton video crimping</a></div><h3>Yang dikerjakan</h3><ul class="feat"><li><b>Kabel straight</b>Untuk koneksi PC ke switch.</li><li><b>Kabel crossover</b>Untuk koneksi PC ke PC.</li><li><b>Konfigurasi IP</b>Pengaturan IP statis dan DHCP.</li><li><b>Penanganan gangguan</b>Mencari masalah pada koneksi LAN.</li><li><b>Instalasi jaringan</b>Pemasangan jaringan laboratorium.</li></ul></div><dl><div><dt>Peran</dt><dd>Teknisi Jaringan</dd></div><div><dt>Jenis</dt><dd>Dokumentasi fisik</dd></div><div><dt>Waktu</dt><dd>2023</dd></div><div><dt>Alat</dt><dd>Tang crimping, kabel UTP Cat5e/Cat6, konektor RJ45, LAN tester, Windows/Linux</dd></div></dl></div>
+</dialog>
+<dialog id="box" aria-label="Pratinjau gambar"><button class="btn" id="close">Tutup</button><img alt=""></dialog>
+
+<script>{
+const $=i=>document.getElementById(i),nav=$('nav'),menu=$('menu'),box=$('box'),big=box.querySelector('img');
+const toggle=o=>{nav.classList.toggle('open',o);menu.setAttribute('aria-expanded',o);menu.textContent=o?'Tutup':'Menu'};
+menu.onclick=()=>toggle(!nav.classList.contains('open'));
+nav.onclick=e=>{if(e.target.closest('a'))toggle(false)};
+document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{
+  big.src='img/'+b.dataset.i+'.webp';
+  big.alt=b.querySelector('img')?.alt||'Bukti: '+b.closest('li').querySelector('b').textContent+', '+b.closest('li').querySelector('span').textContent;
+  box.showModal()});
+/* Orbit 3D di pembuka */
+const stage=$('stage'),world=$('world'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const items=[['citarasa',250,150,10,5],['layar-packiteasy',104,216,18,5],['coin'],['layar-tokosepatu',250,150,10,5],['layar-runmetrick',104,216,18,5]].map(([n,w,h,rad,b])=>{
+  const d=document.createElement('div');d.setAttribute('aria-hidden','true');
+  if(n==='coin'){d.className='coin';
+    d.innerHTML=[-7,-5,-3,-1,1,3,5].map(z=>`<i style="transform:translateZ(${z}px)"></i>`).join('')+'<i class="f" style="transform:translateZ(7px)"><b>Juara 1</b>Mawapres</i>'}
+  else{d.className='slab';d.style.cssText=`--w:${w}px;--h:${h}px;--r:${rad}px;--b:${b}px`;
+    d.innerHTML='<i class="k"></i>'+[-5,-2,1,4,6].map(z=>`<i class="m" style="transform:translateZ(${z}px)"></i>`).join('')+`<i class="f"><img src="img/${n}.webp" alt="" draggable="false"></i>`}
+  world.append(d);return d});
+let ang=.62,vel=0,run=!still,seen=true,drag=null,mx=0,my=0,tx=0,ty=0,last=0,W=0,H=0;
+const size=()=>{W=stage.clientWidth;H=stage.clientHeight;
+  const R=Math.min(W*.37,235);document.querySelectorAll('.path').forEach((e,i)=>{const q=R*(i?.72:1);e.style.cssText=`width:${2*q}px;height:${2*q}px;top:${H*.62+Math.min(125,W*.2)-q}px;margin-left:${-q}px;transform:rotateX(90deg)`})};
+const draw=()=>{const R=Math.min(W*.37,235),k=Math.min(1,Math.max(.56,W/590));
+  world.style.transform=`rotateX(${-13-ty*5}deg) rotateY(${tx*9}deg)`;
+  items.forEach((d,i)=>{const a=ang+i*Math.PI*2/items.length,x=Math.sin(a),z=Math.cos(a);
+    d.style.top=H*.62+'px';
+    d.style.transform=`translate3d(${x*R}px,${(-z*8-(z<0?-z*70:0)*k)}px,${z*R}px) rotateY(${x*38}deg) rotateX(8deg) scale(${k})`;
+    const f=d.querySelector('img');if(f)f.style.filter=`brightness(${(.86+.14*z).toFixed(3)})`})};
+const loop=t=>{const dt=Math.min(50,t-last);last=t;
+  if(seen){if(!drag){ang+=(run?dt*.00026:0)+vel;vel*=.94}tx+=(mx-tx)*.07;ty+=(my-ty)*.07;draw()}
+  requestAnimationFrame(loop)};
+new ResizeObserver(()=>{size();draw()}).observe(stage);size();draw();
+new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe(stage);
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag=e.clientX;stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointermove',e=>{if(drag!==null){vel=(e.clientX-drag)*.006;ang+=vel;drag=e.clientX;draw()}});
+for(const n of['pointerup','pointercancel'])stage.addEventListener(n,()=>{drag=null});
+if(!still)document.querySelector('.hero').addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1}});
+const spin=$('spin'),label=()=>spin.textContent=run?'Jeda':'Putar';label();
+spin.onclick=()=>{run=!run;vel=0;label()};
+requestAnimationFrame(loop);
+/* Kartu miring mengikuti kursor */
+if(!still&&matchMedia('(hover:hover)').matches)document.querySelectorAll('.shot,.cert button').forEach(c=>{
+  const box=c.parentElement;
+  c.addEventListener('pointermove',e=>{const r=box.getBoundingClientRect(),x=(e.clientX-r.left)/c.offsetWidth,y=(e.clientY-r.top)/c.offsetHeight;
+    for(const[k,v]of[['--ry',(x-.5)*18+'deg'],['--rx',(.5-y)*14+'deg'],['--gx',x*100+'%'],['--gy',y*100+'%'],['--g',1]])c.style.setProperty(k,v)});
+  c.addEventListener('pointerleave',()=>['--rx','--ry','--g'].forEach(k=>c.style.removeProperty(k)))});
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const d=$('d-'+b.dataset.d);d.showModal();d.scrollTop=0});
+document.querySelectorAll('.det').forEach(d=>d.onclick=e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()});
+$('close').onclick=()=>box.close();
+box.onclick=e=>{if(e.target===box)box.close()};
+$('copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('smeaskuy@gmail.com');b.textContent='Email tersalin'}catch{b.textContent='Tekan lama alamat di atas'}setTimeout(()=>b.textContent='Salin email',2500)};
+}</script>
+</body>
+</html>
